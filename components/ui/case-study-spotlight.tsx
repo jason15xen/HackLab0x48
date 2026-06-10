@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CaseStudy } from "@/lib/case-studies";
-import { images } from "@/lib/images";
+import { getCaseStudyImage } from "@/lib/images";
 
 export function CaseStudySpotlight({ study }: { study: CaseStudy }) {
-  const image = images.caseStudies[study.slug as keyof typeof images.caseStudies];
+  const image = getCaseStudyImage(study.slug);
 
   return (
     <div className="case-study-spotlight">
@@ -13,8 +13,10 @@ export function CaseStudySpotlight({ study }: { study: CaseStudy }) {
           src={image.src}
           alt={image.alt}
           fill
+          priority
           sizes="(max-width: 1024px) 100vw, 520px"
           className="object-cover"
+          style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
         />
         <span className="case-study-spotlight-badge">{study.highlight}</span>
       </div>

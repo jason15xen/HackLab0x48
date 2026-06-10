@@ -6,7 +6,7 @@ import { SectionShell } from "@/components/ui/section-shell";
 import { ProfileCard } from "@/components/ui/team-card";
 import Image from "next/image";
 import { company, history, projects, aboutPage, ceoMessage } from "@/lib/data";
-import { images } from "@/lib/images";
+import { getCaseStudyImage, images } from "@/lib/images";
 import { pageLabels } from "@/lib/site-content";
 import { aboutSectionBg, shellBg } from "@/lib/section-backgrounds";
 import { CompanyMap } from "@/components/ui/company-map";
@@ -96,7 +96,7 @@ export default function About() {
         </FadeUp>
         <Stagger className="flex flex-col gap-5">
           {projects.map((project) => {
-            const projectImage = images.caseStudies[project.slug as keyof typeof images.caseStudies];
+            const projectImage = getCaseStudyImage(project.slug);
             return (
               <StaggerChild key={project.slug}>
                 <Link href={`/work#${project.slug}`} className="project-card-with-image group block">

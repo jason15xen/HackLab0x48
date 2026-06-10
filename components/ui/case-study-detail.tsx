@@ -5,7 +5,7 @@ import type { CaseStudy } from "@/lib/case-studies";
 interface CaseStudyDetailProps {
   study: CaseStudy;
   index: number;
-  image: { src: string; alt: string };
+  image: { src: string; alt: string; objectPosition?: string };
 }
 
 export function CaseStudyDetail({ study, index, image }: CaseStudyDetailProps) {
@@ -18,6 +18,7 @@ export function CaseStudyDetail({ study, index, image }: CaseStudyDetailProps) {
           fill
           sizes="(max-width: 1024px) 100vw, 380px"
           className="object-cover"
+          style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
         />
         <span className="case-study-detail-saving">{study.highlight}</span>
       </div>

@@ -6,7 +6,7 @@ import { SectionShell } from "@/components/ui/section-shell";
 import { CaseStudyDetail } from "@/components/ui/case-study-detail";
 import { shellBg, workSectionBg } from "@/lib/section-backgrounds";
 import { caseStudyGroups, getCaseStudiesByService, workPage } from "@/lib/data";
-import { images } from "@/lib/images";
+import { getCaseStudyImage } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "開発実績",
@@ -58,7 +58,7 @@ export default function Work() {
                 </FadeUp>
                 <Stagger className="flex flex-col gap-6 md:gap-8">
                   {studies.map((cs, i) => {
-                    const csImage = images.caseStudies[cs.slug as keyof typeof images.caseStudies];
+                    const csImage = getCaseStudyImage(cs.slug);
                     return (
                       <StaggerChild key={cs.slug}>
                         <CaseStudyDetail study={cs} index={i} image={csImage} />

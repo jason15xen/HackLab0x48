@@ -15,6 +15,12 @@ export type ImageMeta = {
   alt: string;
 };
 
+export type CaseStudyImageMeta = {
+  src: string;
+  alt: string;
+  objectPosition?: string;
+};
+
 export const images = {
   logo: {
     src: "/logo.svg",
@@ -114,50 +120,61 @@ export const images = {
   },
   caseStudies: {
     "ai-pose-recognition": {
-      src: "/images/case-ai-pose-recognition.jpg",
-      alt: "ヨガポーズをAIでリアルタイム判定するフィットネスアプリ",
+      src: "/images/case-ai-pose-recognition.webp",
+      alt: "骨格検出オーバーレイ付きヨガポーズ判定アプリのUIモックアップ",
+      objectPosition: "center center",
     },
     "ai-3d-scan-system": {
-      src: "/images/case-ai-3d-scan.jpg",
-      alt: "3D Gaussian Splattingによる空間スキャン",
+      src: "/images/case-ai-3d-scan.webp",
+      alt: "LiDAR空間スキャンと3D点群プレビューアプリのUIモックアップ",
+      objectPosition: "center center",
     },
     "ai-coding-education": {
-      src: "/images/case-ai-coding-education.png",
-      alt: "AIとプログラミングを学ぶ教育カリキュラム",
+      src: "/images/case-ai-coding-education.webp",
+      alt: "AIとPythonコードを学ぶ教育プラットフォームのUIモックアップ",
+      objectPosition: "center center",
     },
     "payment-service-app": {
-      src: "/images/case-payment-service-app.jpg",
-      alt: "セキュアな決済フローを備えたモバイル決済アプリ",
+      src: "/images/case-payment-service-app.webp",
+      alt: "カード決済・QR決済UIを備えたモバイル決済アプリのモックアップ",
+      objectPosition: "center center",
     },
     "video-streaming-app": {
-      src: "/images/case-video-streaming.png",
-      alt: "動画ストリーミング再生のモバイルアプリ",
+      src: "/images/case-video-streaming.webp",
+      alt: "動画プレイヤーと画質選択UIを備えたストリーミングアプリのモックアップ",
+      objectPosition: "center center",
     },
     "iot-smart-home-app": {
-      src: "/images/case-iot-smart-home.jpg",
-      alt: "BLEデバイスを操作するスマートホームアプリ",
+      src: "/images/case-iot-smart-home.webp",
+      alt: "照明・カーテンを制御するスマートホームIoTアプリのモックアップ",
+      objectPosition: "center center",
     },
     "healthcare-ble-app": {
-      src: "/images/case-healthcare-ble.jpg",
-      alt: "ヘルスケアデバイスと連携するBLEアプリ",
+      src: "/images/case-healthcare-ble.webp",
+      alt: "BLE呼気検査デバイスと波形グラフを表示するヘルスケアアプリのモックアップ",
+      objectPosition: "center center",
     },
     "kids-watch-app": {
-      src: "/images/case-kids-watch.jpg",
-      alt: "子供見守りサービスのモバイルアプリ",
+      src: "/images/case-kids-watch.webp",
+      alt: "GPS位置情報と見守り機能を備えた家族向けアプリのモックアップ",
+      objectPosition: "center center",
     },
     "ai-education-platform": {
-      src: "/images/case-ai-education-platform.jpg",
-      alt: "MinecraftベースのAI教育プラットフォーム",
+      src: "/images/case-ai-education-platform.webp",
+      alt: "ブロック型学習環境とコードエディタを備えたEdTechプラットフォームのモックアップ",
+      objectPosition: "center center",
     },
     "minecraft-oss-plugins": {
-      src: "/images/case-minecraft-plugins.jpg",
-      alt: "教育向けMinecraftプラグイン開発",
+      src: "/images/case-minecraft-plugins.webp",
+      alt: "Javaプラグイン開発とOSS公開を行う開発環境のモックアップ",
+      objectPosition: "center center",
     },
     "minecraft-school-curriculum": {
-      src: "/images/case-minecraft-curriculum.png",
-      alt: "マインクラフトを使ったプログラミング教材",
+      src: "/images/case-minecraft-curriculum.webp",
+      alt: "4段階カリキュラムのキッズプログラミング教室のモックアップ",
+      objectPosition: "center center",
     },
-  },
+  } satisfies Record<string, CaseStudyImageMeta>,
   team: {
     ceo: {
       src: "/images/ceo-cutout.png",
@@ -168,5 +185,13 @@ export const images = {
 
 export function getBanner(key: BannerKey = "default"): ImageMeta {
   return images.banners[key];
+}
+
+export function getCaseStudyImage(slug: string): CaseStudyImageMeta {
+  const image = images.caseStudies[slug as keyof typeof images.caseStudies];
+  if (!image) {
+    throw new Error(`Missing case study image for slug: ${slug}`);
+  }
+  return image;
 }
 

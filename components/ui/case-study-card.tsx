@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CaseStudy } from "@/lib/case-studies";
-import { images } from "@/lib/images";
+import { getCaseStudyImage } from "@/lib/images";
 
 export function CaseStudyCard({ study }: { study: CaseStudy }) {
-  const csImage = images.caseStudies[study.slug as keyof typeof images.caseStudies];
+  const csImage = getCaseStudyImage(study.slug);
 
   return (
     <Link href={`/work#${study.slug}`} className="case-card-compact group h-full">
@@ -13,8 +13,10 @@ export function CaseStudyCard({ study }: { study: CaseStudy }) {
           src={csImage.src}
           alt={csImage.alt}
           fill
+          priority
           sizes="(max-width: 640px) 100vw, 420px"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
+          style={csImage.objectPosition ? { objectPosition: csImage.objectPosition } : undefined}
         />
       </div>
       <div className="case-card-body">

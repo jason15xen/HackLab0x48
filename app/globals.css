@@ -2626,3 +2626,190 @@ body.has-custom-cursor * {
   line-height: 1.75;
   color: var(--fg-muted);
 }
+
+/* ── Carousel ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.carousel {
+  position: relative;
+}
+
+.carousel-viewport {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.carousel-track {
+  display: flex;
+  width: 100%;
+  will-change: transform;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  padding: 0 2px;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.carousel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, opacity 0.2s;
+}
+
+.carousel-btn:hover:not(:disabled) {
+  border-color: var(--border-bright);
+  background: var(--bg-elevated);
+}
+
+.carousel-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.carousel-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: var(--surface-darker);
+  cursor: pointer;
+  transition: width 0.25s, background 0.25s;
+}
+
+.carousel-dot-active {
+  width: 1.5rem;
+  background: var(--accent);
+}
+
+.carousel-counter {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--fg-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.carousel-autoplay-hint {
+  color: var(--fg-subtle);
+  opacity: 0.85;
+}
+
+.carousel-compact .carousel-viewport {
+  border-radius: 14px;
+}
+
+.carousel-spotlight .carousel-slide {
+  padding: 0;
+}
+
+/* ── Case study showcase (home) ── */
+.case-study-showcase-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.case-study-showcase-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.case-study-showcase-tab:hover {
+  border-color: var(--border-bright);
+  color: var(--fg);
+}
+
+.case-study-showcase-tab-active {
+  border-color: var(--border-bright);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.case-study-showcase-tab-count {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--fg-subtle);
+}
+
+.case-study-showcase-tab-active .case-study-showcase-tab-count {
+  background: rgba(47, 69, 88, 0.12);
+  color: var(--accent);
+}
+
+.case-study-showcase-footer {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+/* ── Work page — carousel + detail ── */
+.work-case-section {
+  scroll-margin-top: 5rem;
+}
+
+.work-case-detail-wrap {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .work-case-detail-wrap {
+    margin-top: 2rem;
+  }
+}
+
+.case-card-summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: var(--muted);
+}

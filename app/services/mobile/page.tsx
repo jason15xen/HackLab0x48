@@ -4,7 +4,7 @@ import { FadeUp, FadeIn, Stagger, StaggerChild } from "@/components/ui/motion";
 import { PageBanner } from "@/components/ui/page-banner";
 import { SectionShell } from "@/components/ui/section-shell";
 import { mobileSectionBg, shellBg } from "@/lib/section-backgrounds";
-import { CaseStudySpotlightList } from "@/components/ui/case-study-spotlight-list";
+import { CaseStudyCarousel } from "@/components/ui/case-study-carousel";
 import { getCaseStudiesByService } from "@/lib/data";
 import { serviceBreadcrumb } from "@/lib/site-content";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
@@ -112,7 +112,7 @@ export default function Mobile() {
             <h2 className="text-2xl font-bold mb-8" style={{ color: "var(--fg)" }}>開発実績</h2>
           </FadeUp>
           <FadeUp delay={0.06}>
-            <CaseStudySpotlightList studies={featuredCases} />
+            <CaseStudyCarousel studies={featuredCases} variant="spotlight" ariaLabel="モバイル開発の実績" />
           </FadeUp>
         </div>
       </SectionShell>

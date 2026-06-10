@@ -42,7 +42,7 @@ export default function Work() {
           {caseStudyGroups.map((group) => {
             const studies = getCaseStudiesByService(group.service);
             return (
-              <section key={group.service} id={group.service}>
+              <section key={group.service} id={group.service} className="work-case-section">
                 <FadeUp>
                   <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-8">
                     <div>

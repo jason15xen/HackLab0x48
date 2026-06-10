@@ -5,9 +5,8 @@ import { SectionShell } from "@/components/ui/section-shell";
 import { SectionHeader } from "@/components/ui/section-header";
 import { ImageTileGrid } from "@/components/ui/image-tile";
 import { ProcessRail } from "@/components/ui/process-rail";
-import Image from "next/image";
-import { caseStudyGroups, getCaseStudiesByService, stats, homepage } from "@/lib/data";
-import { images } from "@/lib/images";
+import { CaseStudyShowcase } from "@/components/ui/case-study-showcase";
+import { stats, homepage } from "@/lib/data";
 import { homeSectionBg, shellBg } from "@/lib/section-backgrounds";
 import { capabilityTiles, ctaTiles } from "@/lib/tiles";
 
@@ -75,49 +74,9 @@ export default function Home() {
       <SectionShell tone="glow" {...shellBg(homeSectionBg.cases)}>
         <div className="page-wrap section-pad">
           <SectionHeader label="開発実績" title="カテゴリ別" titleAccent="事例" href="/work" linkText="すべて見る" />
-          <div className="flex flex-col gap-10 mt-8">
-            {caseStudyGroups.map((group) => {
-              const studies = getCaseStudiesByService(group.service).slice(0, 2);
-              return (
-                <div key={group.service}>
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <h3 className="text-lg font-bold" style={{ color: "var(--fg)" }}>{group.label}</h3>
-                    <Link href={`/work#${group.service}`} className="text-xs link-accent font-medium">
-                      すべて見る
-                    </Link>
-                  </div>
-                  <Stagger className="grid-equal grid grid-cols-1 sm:grid-cols-2 gap-4" stagger={0.08}>
-                    {studies.map((cs) => {
-                      const csImage = images.caseStudies[cs.slug as keyof typeof images.caseStudies];
-                      return (
-                        <StaggerChild key={cs.slug} className="h-full">
-                          <Link href={`/work#${cs.slug}`} className="case-card-compact group">
-                            <div className="case-card-media">
-                              <Image
-                                src={csImage.src}
-                                alt={csImage.alt}
-                                fill
-                                sizes="(max-width: 640px) 100vw, 380px"
-                                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                              />
-                            </div>
-                            <div className="case-card-body">
-                              <div className="case-card-meta">
-                                <span className="badge badge-indigo">{cs.category}</span>
-                                <span className="badge badge-green">{cs.highlight}</span>
-                              </div>
-                              <h3 className="case-card-title">{cs.title}</h3>
-                              <p className="text-xs mt-2" style={{ color: "var(--muted)" }}>{cs.period}</p>
-                            </div>
-                          </Link>
-                        </StaggerChild>
-                      );
-                    })}
-                  </Stagger>
-                </div>
-              );
-            })}
-          </div>
+          <FadeUp delay={0.06} className="mt-8">
+            <CaseStudyShowcase />
+          </FadeUp>
         </div>
       </SectionShell>
 
